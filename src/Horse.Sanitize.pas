@@ -287,47 +287,77 @@ end;
 
 { Middlewares }
 
-function Sanitize(const AConfig: TSanitizeConfig): THorseCallback;
+procedure Middleware(Req: THorseRequest; Res: THorseResponse; Next: {$IF DEFINED(FPC)}TNextProc{$ELSE}TProc{$ENDIF}; const AConfig: TSanitizeConfig);
 var
   LSanitizer: TSanitizeCallback;
-  LConfig: TSanitizeConfig;
+  LBodyObj: TObject;
 begin
-  LConfig := AConfig;
-  if Assigned(LConfig.CustomSanitizer) then
-    LSanitizer := LConfig.CustomSanitizer
+  if Assigned(AConfig.CustomSanitizer) then
+    LSanitizer := AConfig.CustomSanitizer
   else
     LSanitizer := DefaultSanitizer;
 
-  Result := procedure(Req: THorseRequest; Res: THorseResponse; Next: {$IF DEFINED(FPC)}TNextProc{$ELSE}TProc{$ENDIF})
-  var
-    LBodyObj: TObject;
+  // 1. Sanitizar Query Parameters
+  if soQuery in AConfig.Options then
+    SanitizeDictionary(Req.Query.Dictionary, LSanitizer);
+
+  // 2. Sanitizar Route Parameters (Params)
+  if soParams in AConfig.Options then
+    SanitizeDictionary(Req.Params.Dictionary, LSanitizer);
+
+  // 3. Sanitizar Request Body (se for um objeto JSON associado)
+  if soBody in AConfig.Options then
   begin
-    // 1. Sanitizar Query Parameters
-    if soQuery in LConfig.Options then
-      SanitizeDictionary(Req.Query.Dictionary, LSanitizer);
-
-    // 2. Sanitizar Route Parameters (Params)
-    if soParams in LConfig.Options then
-      SanitizeDictionary(Req.Params.Dictionary, LSanitizer);
-
-    // 3. Sanitizar Request Body (se for um objeto JSON associado)
-    if soBody in LConfig.Options then
+    LBodyObj := Req.Body<TObject>;
+    if Assigned(LBodyObj) then
     begin
-      LBodyObj := Req.Body<TObject>;
-      if Assigned(LBodyObj) then
-      begin
-        {$IF DEFINED(FPC)}
-          if LBodyObj is TJSONData then
-            SanitizeJSON(TJSONData(LBodyObj), LSanitizer);
-        {$ELSE}
-          if LBodyObj is TJSONValue then
-            SanitizeJSON(TJSONValue(LBodyObj), LSanitizer);
-        {$ENDIF}
-      end;
+      {$IF DEFINED(FPC)}
+        if LBodyObj is TJSONData then
+          SanitizeJSON(TJSONData(LBodyObj), LSanitizer);
+      {$ELSE}
+        if LBodyObj is TJSONValue then
+          SanitizeJSON(TJSONValue(LBodyObj), LSanitizer);
+      {$ENDIF}
     end;
-
-    Next();
   end;
+
+  Next();
+end;
+
+{$IF DEFINED(FPC) AND NOT DEFINED(HORSE_FPC_FUNCTIONREFERENCES)}
+var
+  SanitizeConfig: TSanitizeConfig;
+
+procedure Callback(Req: THorseRequest; Res: THorseResponse; Next: TNextProc);
+begin
+  Middleware(Req, Res, Next, SanitizeConfig);
+end;
+{$ENDIF}
+
+function Sanitize(const AConfig: TSanitizeConfig): THorseCallback;
+var
+  LConfig: TSanitizeConfig;
+{$IF DEFINED(FPC) AND DEFINED(HORSE_FPC_FUNCTIONREFERENCES)}
+  procedure InternalCallback(Req: THorseRequest; Res: THorseResponse; Next: TNextProc);
+  begin
+    Middleware(Req, Res, Next, LConfig);
+  end;
+{$ENDIF}
+begin
+  LConfig := AConfig;
+  {$IF DEFINED(FPC)}
+    {$IF NOT DEFINED(HORSE_FPC_FUNCTIONREFERENCES)}
+      SanitizeConfig := LConfig;
+      Result := Callback;
+    {$ELSE}
+      Result := InternalCallback;
+    {$ENDIF}
+  {$ELSE}
+    Result := procedure(Req: THorseRequest; Res: THorseResponse; Next: TProc)
+      begin
+        Middleware(Req, Res, Next, LConfig);
+      end;
+  {$ENDIF}
 end;
 
 function Sanitize: THorseCallback;
