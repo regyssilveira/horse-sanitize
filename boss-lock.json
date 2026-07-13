@@ -1,0 +1,22 @@
+{
+  "hash": "cc9b7d0e5e00fa2525fb4ff8450b65c0",
+  "updated": "2026-07-13T16:52:03Z",
+  "installedModules": {
+    "github.com/hashload/horse": {
+      "name": "horse",
+      "version": "3.2.0",
+      "hash": "740319e83cdb312c4d21d09b63e7b3ccdfb636f2b4bf1d372a9cc1ab44df892d",
+      "checksum": "19833edcee714a8306dfb9eed3fbb5a96229fa6f35dc306f88d3569b93a79acd",
+      "artifacts": {
+        "bin": [
+        ],
+        "dcp": [
+        ],
+        "dcu": [
+        ],
+        "bpl": [
+        ]
+      }
+    }
+  }
+}

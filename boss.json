@@ -1,0 +1,12 @@
+{
+  "name": "horse-sanitize",
+  "description": "Middleware para sanitizar parâmetros de requisições do ecossistema Horse contra XSS e injeções nocivas",
+  "version": "1.0.0",
+  "homepage": "https://github.com/regyssilveira/horse-sanitize",
+  "license": "MIT",
+  "mainsrc": "src/",
+  "browsingpath": "src/",
+  "dependencies": {
+    "github.com/HashLoad/horse": ">=3.1.95"
+  }
+}
