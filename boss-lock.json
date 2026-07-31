@@ -1,13 +1,36 @@
 {
+  "lockVersion": 3,
   "hash": "cc9b7d0e5e00fa2525fb4ff8450b65c0",
-  "updated": "2026-07-13T16:52:03Z",
+  "updated": "2026-07-31T16:05:22Z",
+  "root": {
+    "name": "horse-sanitize",
+    "version": "1.0.0",
+    "description": "Middleware para sanitizar parâmetros de requisições do ecossistema Horse contra XSS e injeções nocivas",
+    "homepage": "https://github.com/regyssilveira/horse-sanitize",
+    "license": "Apache-2.0",
+    "dependencies": [
+      "https://github.com/hashload/horse"
+    ],
+    "devDependencies": [
+    ]
+  },
   "installedModules": {
     "github.com/hashload/horse": {
       "name": "horse",
       "version": "3.2.0",
-      "hash": "740319e83cdb312c4d21d09b63e7b3ccdfb636f2b4bf1d372a9cc1ab44df892d",
-      "checksum": "19833edcee714a8306dfb9eed3fbb5a96229fa6f35dc306f88d3569b93a79acd",
+      "hash": "0abb9a5c3a371ad3aa14416e77202d8ab1626603353cdb535db0c2553eda650f",
+      "scope": "development",
+      "repository": "https://github.com/HashLoad/horse",
+      "revision": "44ccf977a2d30a55a34b87f2cf387fdc9e655109",
+      "resolvedFrom": "3.2.0",
+      "checksum": {
+        "algorithm": "SHA-256",
+        "value": "19833edcee714a8306dfb9eed3fbb5a96229fa6f35dc306f88d3569b93a79acd"
+      },
+      "dependencies": [
+      ],
       "artifacts": {
+        "base": "project",
         "bin": [
         ],
         "dcp": [
