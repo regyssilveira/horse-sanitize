@@ -24,10 +24,10 @@ O **Horse Sanitize** é um middleware de segurança de borda projetado para o ec
 
 ## ⚙️ Instalação
 
-A instalação é feita de forma simples através do gerenciador de pacotes [`boss`](https://github.com/HashLoad/boss):
+A instalação verificada é feita pelo Boss4D:
 
 ```sh
-boss install horse-sanitize
+boss4d package install horse-sanitize@1.0.0
 ```
 
 ---

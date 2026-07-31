@@ -18,3 +18,5 @@ dunitx-results.xml
 *.or
 tests/Tests
 samples/console/Sample
+modules/
+tests/bin/
